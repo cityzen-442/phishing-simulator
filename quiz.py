@@ -4,6 +4,11 @@ from pathlib import Path
 
 DATA_FILE = "emails.json"
 
+PHISHING_YES = {"p", "phish", "phishing"}
+PHISHING_NO = {"g", "genuine", "legit"}
+AUTHENTIC_YES = {"a", "authentic"}
+AUTHENTIC_NO = {"s", "suspicious"}
+
 
 def load_data(filename=DATA_FILE):
     """Read the sample emails and header samples from the JSON file."""
@@ -20,6 +25,16 @@ def parse_answer(text, yes_words, no_words):
     if text in no_words:
         return False
     return None
+
+
+def is_correct(user_says_yes, answer_key):
+    """True if the user's answer matches the answer key."""
+    return user_says_yes == answer_key
+
+
+def score_round(answers, keys):
+    """Count how many answers match their keys."""
+    return sum(is_correct(a, k) for a, k in zip(answers, keys))
 
 
 def ask(prompt, yes_words, no_words):
@@ -47,8 +62,7 @@ def show_email(email, number, total):
     print()
 
 
-def show_feedback(correct, answer_text, key_text, clues, explanation):
-    """Show whether the user's answer was right, based on the user's answer."""
+def show_feedback(correct, key_text, clues, explanation):
     print()
     print("CORRECT!" if correct else "NOT QUITE.")
     print(f"This one is {key_text}.")
@@ -66,16 +80,12 @@ def run_email_round(emails):
     score = 0
     for number, email in enumerate(emails, start=1):
         show_email(email, number, len(emails))
-        said_phishing = ask(
-            "Is this (p)hishing or (g)enuine? ",
-            {"p", "phish", "phishing"},
-            {"g", "genuine", "legit"},
-        )
-        correct = said_phishing == email["is_phishing"]
+        said_phishing = ask("Is this (p)hishing or (g)enuine? ", PHISHING_YES, PHISHING_NO)
+        correct = is_correct(said_phishing, email["is_phishing"])
         if correct:
             score += 1
         key = "PHISHING" if email["is_phishing"] else "GENUINE"
-        show_feedback(correct, None, key, email["clues"], email["explanation"])
+        show_feedback(correct, key, email["clues"], email["explanation"])
         input("\nPress Enter for the next email...")
     return score, len(emails)
 
@@ -107,17 +117,13 @@ def run_header_round(headers):
         print("=" * 60)
         print(item["raw"])
         print()
-        said_authentic = ask(
-            "Does this look (a)uthentic or (s)uspicious? ",
-            {"a", "authentic"},
-            {"s", "suspicious"},
-        )
+        said_authentic = ask("Does this look (a)uthentic or (s)uspicious? ", AUTHENTIC_YES, AUTHENTIC_NO)
         is_authentic = item["verdict"] == "authentic"
-        correct = said_authentic == is_authentic
+        correct = is_correct(said_authentic, is_authentic)
         if correct:
             score += 1
         key = "AUTHENTIC" if is_authentic else "SUSPICIOUS"
-        show_feedback(correct, None, key, [], item["explanation"])
+        show_feedback(correct, key, [], item["explanation"])
         input("\nPress Enter for the next header...")
     return score, len(headers)
 
