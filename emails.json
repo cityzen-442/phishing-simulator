@@ -1,0 +1,179 @@
+{
+  "emails": [
+    {
+      "id": 1,
+      "sender": "Northwind Bank Security <security@northwlnd-bank.example>",
+      "subject": "URGENT: Your account will be closed in 24 hours",
+      "body": "Dear Customer,\n\nWe detected unusual activity on your account. You must verify your identity immediately or your account will be permanently closed.\n\nClick the link below and enter your login details now.",
+      "links": ["http://northwlnd-bank.example/verify-now"],
+      "is_phishing": true,
+      "clues": [
+        "Urgent threat: closed in 24 hours",
+        "Look-alike domain: 'northwlnd' has an l where 'northwind' has an i",
+        "Generic greeting: 'Dear Customer'",
+        "Asks for login details through a link"
+      ],
+      "explanation": "Real banks do not threaten to close your account by email or ask for your password through a link. Open the bank's app or type its address yourself."
+    },
+    {
+      "id": 2,
+      "sender": "Northwind Bank <statements@northwind-bank.example>",
+      "subject": "Your October statement is ready",
+      "body": "Hello Sam,\n\nYour October statement is now available. To view it, open the Northwind Bank app or sign in on the website the way you normally do.\n\nWe will never ask for your password or PIN by email.",
+      "links": [],
+      "is_phishing": false,
+      "clues": [
+        "The domain is spelled correctly",
+        "Uses your name",
+        "No link: it tells you to use the app or site you already know",
+        "No pressure and no request for secrets"
+      ],
+      "explanation": "This is a routine notice. Nothing asks you to click, pay or share a secret, so there is nothing to exploit."
+    },
+    {
+      "id": 3,
+      "sender": "Parcel Tracking <delivery-update@mail-parcel.example>",
+      "subject": "Your parcel is on hold: pay 1.99 to release it",
+      "body": "Hi,\n\nWe tried to deliver your parcel but it is on hold. Pay a small fee of 1.99 within 12 hours or it will be returned to the sender.",
+      "links": ["http://parcel-release.example.net/pay"],
+      "is_phishing": true,
+      "clues": [
+        "You may not be expecting any parcel",
+        "A tiny fee is a trick to collect your card details",
+        "Deadline pressure: 12 hours",
+        "No courier name, and the sender and link domains do not match"
+      ],
+      "explanation": "Delivery scams use a small fee to steal card details. Check the courier's official site or app, using the tracking number from your order."
+    },
+    {
+      "id": 4,
+      "sender": "Dana Reyes (CEO) <dana.reyes.ceo@mailbox-secure.example>",
+      "reply_to": "dana.private@freemail.example",
+      "subject": "Quick favour, keep this between us",
+      "body": "Are you at your desk? I'm in a meeting and cannot take calls. I need you to buy 5 gift cards for a client today. I will pay you back. Reply with the codes as soon as you have them. Please do not tell anyone yet.",
+      "links": [],
+      "is_phishing": true,
+      "clues": [
+        "A senior person makes an unusual request",
+        "Gift cards are a classic scam payment method",
+        "Secrecy: 'do not tell anyone'",
+        "The Reply-To address differs from the sender",
+        "A personal address, not the company domain"
+      ],
+      "explanation": "This is called business email compromise. Confirm any unusual request from a boss through a different channel, such as a phone call or in person."
+    },
+    {
+      "id": 5,
+      "sender": "Cloudbox <no-reply@cloudbox.example>",
+      "subject": "Reset your Cloudbox password",
+      "body": "Hi Sam,\n\nYou asked to reset your password a few minutes ago. Use the link below within 60 minutes.\n\nIf you did not ask for this, ignore this email and your password will stay the same.",
+      "links": ["https://cloudbox.example/reset?token=abc123"],
+      "is_phishing": false,
+      "clues": [
+        "You asked for it just now",
+        "The link goes to the real cloudbox.example domain over https",
+        "It says to ignore the email if you did not ask",
+        "No threats or pressure"
+      ],
+      "explanation": "This is genuine only because you started the reset. If you had not asked for it, treat it as suspicious and go to the site directly instead of using the link."
+    },
+    {
+      "id": 6,
+      "sender": "Accounts <billing@veridian-supplies.example>",
+      "subject": "Invoice 2291 attached",
+      "body": "Hello,\n\nPlease find the attached invoice for immediate payment. Open the attachment to view the details.\n\nAttachment: Invoice_2291.html",
+      "links": [],
+      "is_phishing": true,
+      "clues": [
+        "An invoice from a company you do not know",
+        "An .html attachment: invoices are normally PDF",
+        "No details about what was bought",
+        "Pressure for immediate payment"
+      ],
+      "explanation": "Attachments can hold fake login pages or malware. Do not open unexpected attachments. Contact the company through a number you find yourself."
+    },
+    {
+      "id": 7,
+      "sender": "Global Prize Office <claims@mega-winners.example>",
+      "subject": "Congratulations! You won 500,000",
+      "body": "Dear Winner,\n\nYour email was randomly selected in our international draw. To claim your prize, send your full name, address, bank details and a processing fee of 50.",
+      "links": ["http://claim-your-prize.example.net"],
+      "is_phishing": true,
+      "clues": [
+        "You cannot win a draw you never entered",
+        "A fee to receive money is a red flag",
+        "Asks for bank details",
+        "Generic greeting: 'Dear Winner'"
+      ],
+      "explanation": "Real prizes do not cost money to claim. The goal is your bank details and your fee."
+    },
+    {
+      "id": 8,
+      "sender": "Priya Nair <priya.nair@acme-corp.example>",
+      "subject": "Team meeting moved to Thursday 10:00",
+      "body": "Hi all,\n\nQuick note: Thursday's team meeting is moved to 10:00 in Room B. The agenda is the same as last week. See you there.\n\nPriya",
+      "links": [],
+      "is_phishing": false,
+      "clues": [
+        "A colleague writing from the company domain",
+        "An ordinary, expected topic",
+        "No links, attachments or requests",
+        "No urgency"
+      ],
+      "explanation": "Normal workplace email. If a message from a colleague ever feels odd, check with them through another channel before acting."
+    },
+    {
+      "id": 9,
+      "sender": "IT Helpdesk <helpdesk@acme-corp-it.example>",
+      "subject": "Mailbox full: verify your password",
+      "body": "Your mailbox is 98% full. To avoid losing incoming mail, verify your password at the link below within 2 hours.",
+      "links": ["http://acme-corp-it.example/mail-login"],
+      "is_phishing": true,
+      "clues": [
+        "Real IT staff never ask for your password",
+        "'acme-corp-it.example' is not the company domain 'acme-corp.example'",
+        "Deadline pressure: 2 hours",
+        "The link uses http, not https"
+      ],
+      "explanation": "A fake login page would send your password straight to the attacker. Contact IT through the number or system your company gave you."
+    },
+    {
+      "id": 10,
+      "sender": "Brightleaf Store <orders@brightleaf-store.example>",
+      "subject": "Order #48213 confirmed",
+      "body": "Hi Sam,\n\nThanks for your order of 1 notebook set. It will ship in 2 to 3 days.\n\nView your order any time by signing in to your account on our website.\n\nYou are receiving this because you placed an order.",
+      "links": [],
+      "is_phishing": false,
+      "clues": [
+        "You placed this order",
+        "Specific order details",
+        "No link: it tells you to sign in on the site yourself",
+        "It explains why you received it"
+      ],
+      "explanation": "A normal confirmation. Even then, if you do not remember the order, do not click anything: go to the store's site directly."
+    }
+  ],
+  "headers": [
+    {
+      "id": 1,
+      "label": "Claims to be from Northwind Bank",
+      "raw": "From: Northwind Bank <security@northwind-bank.example>\nReturn-Path: <bounce@mailblast-promo.example>\nReceived-SPF: fail (mailblast-promo.example does not designate 203.0.113.9 as permitted sender)\nAuthentication-Results: mx.example.com; spf=fail smtp.mailfrom=mailblast-promo.example; dkim=none; dmarc=fail header.from=northwind-bank.example",
+      "verdict": "suspicious",
+      "explanation": "SPF fails, there is no DKIM signature, and DMARC fails too. The Return-Path domain does not match the From domain. A real Northwind Bank email would pass all three."
+    },
+    {
+      "id": 2,
+      "label": "Claims to be from Cloudbox",
+      "raw": "From: Cloudbox <no-reply@cloudbox.example>\nReturn-Path: <no-reply@cloudbox.example>\nReceived-SPF: pass (cloudbox.example designates 198.51.100.20 as permitted sender)\nAuthentication-Results: mx.example.com; spf=pass smtp.mailfrom=cloudbox.example; dkim=pass header.d=cloudbox.example; dmarc=pass header.from=cloudbox.example",
+      "verdict": "authentic",
+      "explanation": "SPF, DKIM and DMARC all pass, and the Return-Path matches the From domain. This is consistent with a genuine Cloudbox email."
+    },
+    {
+      "id": 3,
+      "label": "Claims to be from IT Helpdesk",
+      "raw": "From: IT Helpdesk <helpdesk@acme-corp-it.example>\nReturn-Path: <helpdesk@acme-corp-it.example>\nReceived-SPF: pass (acme-corp-it.example designates 192.0.2.44 as permitted sender)\nAuthentication-Results: mx.example.com; spf=pass smtp.mailfrom=acme-corp-it.example; dkim=pass header.d=acme-corp-it.example; dmarc=pass header.from=acme-corp-it.example",
+      "verdict": "suspicious",
+      "explanation": "Every check passes, but notice the domain itself: acme-corp-it.example is not acme-corp.example, the real company domain. The attacker owns acme-corp-it.example and can pass SPF, DKIM and DMARC for their own look-alike domain. Passing authentication does not mean the sender is who they claim to be, only that the message really came from that exact domain."
+    }
+  ]
+}
